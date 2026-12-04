@@ -1,0 +1,944 @@
+{
+ "uid": "capteurs-lorawan",
+ "title": "Capteurs LoRaWAN : mesures en direct (réel + simulé)",
+ "tags": [
+  "lorawan",
+  "capteurs"
+ ],
+ "timezone": "browser",
+ "schemaVersion": 39,
+ "version": 2,
+ "editable": true,
+ "refresh": "5s",
+ "time": {
+  "from": "now-15m",
+  "to": "now"
+ },
+ "timepicker": {
+  "refresh_intervals": [
+   "5s",
+   "10s",
+   "30s",
+   "1m"
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "Température actuelle",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-capteurs"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 0,
+    "y": 0
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "A",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: -1h)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"temperature_c\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "celsius",
+     "decimals": 2,
+     "displayName": "${__field.labels.device_name}",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "red"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "red",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "orientation": "vertical"
+   }
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Humidité actuelle",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-capteurs"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 6,
+    "y": 0
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "A",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: -1h)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"humidite_pct\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "humidity",
+     "decimals": 1,
+     "displayName": "${__field.labels.device_name}",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "blue"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "blue",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "orientation": "vertical"
+   }
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Pression actuelle",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-capteurs"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 12,
+    "y": 0
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "A",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: -1h)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"pression_hpa\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "pressurehpa",
+     "decimals": 1,
+     "displayName": "${__field.labels.device_name}",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "green"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "orientation": "vertical"
+   }
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Signal reçu (RSSI)",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-capteurs"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 18,
+    "y": 0
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "A",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: -1h)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"rssi\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "dBm",
+     "decimals": 0,
+     "displayName": "${__field.labels.device_name}",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "orange"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "orange",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "orientation": "vertical"
+   }
+  },
+  {
+   "id": 5,
+   "type": "timeseries",
+   "title": "Température (°C)",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-capteurs"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 24,
+    "x": 0,
+    "y": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "A",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"temperature_c\")\n  |> filter(fn: (r) => r.device_name == \"MKR-WAN-BME680-2\")\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    },
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "B",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"temperature_c\")\n  |> filter(fn: (r) => r.device_name == \"MKR-WAN-BME680-2\")\n  |> aggregateWindow(every: 1m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    },
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "C",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"temperature_c\")\n  |> filter(fn: (r) => r.device_name == \"MKR-WAN-SIMULE\")\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    },
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "D",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"temperature_c\")\n  |> filter(fn: (r) => r.device_name == \"MKR-WAN-SIMULE\")\n  |> aggregateWindow(every: 1m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "celsius",
+     "decimals": 2,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "showPoints": "always",
+      "pointSize": 5,
+      "spanNulls": true,
+      "fillOpacity": 0
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "A"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Capteur réel : chaque trame"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "red"
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "B"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Capteur réel : moyenne par minute"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "dark-red"
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 3
+       },
+       {
+        "id": "custom.showPoints",
+        "value": "never"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "C"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Capteur SIMULÉ : chaque trame"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "purple"
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 1
+       },
+       {
+        "id": "custom.lineStyle",
+        "value": {
+         "fill": "dash",
+         "dash": [
+          8,
+          8
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "D"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Capteur SIMULÉ : moyenne par minute"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "dark-purple"
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 3
+       },
+       {
+        "id": "custom.showPoints",
+        "value": "never"
+       },
+       {
+        "id": "custom.lineStyle",
+        "value": {
+         "fill": "dash",
+         "dash": [
+          8,
+          8
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 6,
+   "type": "timeseries",
+   "title": "Humidité relative (%)",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-capteurs"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 24,
+    "x": 0,
+    "y": 12
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "A",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"humidite_pct\")\n  |> filter(fn: (r) => r.device_name == \"MKR-WAN-BME680-2\")\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    },
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "B",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"humidite_pct\")\n  |> filter(fn: (r) => r.device_name == \"MKR-WAN-BME680-2\")\n  |> aggregateWindow(every: 1m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    },
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "C",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"humidite_pct\")\n  |> filter(fn: (r) => r.device_name == \"MKR-WAN-SIMULE\")\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    },
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "D",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"humidite_pct\")\n  |> filter(fn: (r) => r.device_name == \"MKR-WAN-SIMULE\")\n  |> aggregateWindow(every: 1m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "humidity",
+     "decimals": 1,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "showPoints": "always",
+      "pointSize": 5,
+      "spanNulls": true,
+      "fillOpacity": 0
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "A"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Capteur réel : chaque trame"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "blue"
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "B"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Capteur réel : moyenne par minute"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "dark-blue"
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 3
+       },
+       {
+        "id": "custom.showPoints",
+        "value": "never"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "C"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Capteur SIMULÉ : chaque trame"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "purple"
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 1
+       },
+       {
+        "id": "custom.lineStyle",
+        "value": {
+         "fill": "dash",
+         "dash": [
+          8,
+          8
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "D"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Capteur SIMULÉ : moyenne par minute"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "dark-purple"
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 3
+       },
+       {
+        "id": "custom.showPoints",
+        "value": "never"
+       },
+       {
+        "id": "custom.lineStyle",
+        "value": {
+         "fill": "dash",
+         "dash": [
+          8,
+          8
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 7,
+   "type": "timeseries",
+   "title": "Pression (hPa)",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-capteurs"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 24,
+    "x": 0,
+    "y": 20
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "A",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"pression_hpa\")\n  |> filter(fn: (r) => r.device_name == \"MKR-WAN-BME680-2\")\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    },
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "B",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"pression_hpa\")\n  |> filter(fn: (r) => r.device_name == \"MKR-WAN-BME680-2\")\n  |> aggregateWindow(every: 1m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    },
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "C",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"pression_hpa\")\n  |> filter(fn: (r) => r.device_name == \"MKR-WAN-SIMULE\")\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    },
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "D",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"pression_hpa\")\n  |> filter(fn: (r) => r.device_name == \"MKR-WAN-SIMULE\")\n  |> aggregateWindow(every: 1m, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "pressurehpa",
+     "decimals": 1,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "showPoints": "always",
+      "pointSize": 5,
+      "spanNulls": true,
+      "fillOpacity": 0
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "A"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Capteur réel : chaque trame"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "green"
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "B"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Capteur réel : moyenne par minute"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "dark-green"
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 3
+       },
+       {
+        "id": "custom.showPoints",
+        "value": "never"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "C"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Capteur SIMULÉ : chaque trame"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "purple"
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 1
+       },
+       {
+        "id": "custom.lineStyle",
+        "value": {
+         "fill": "dash",
+         "dash": [
+          8,
+          8
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "D"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Capteur SIMULÉ : moyenne par minute"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "dark-purple"
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 3
+       },
+       {
+        "id": "custom.showPoints",
+        "value": "never"
+       },
+       {
+        "id": "custom.lineStyle",
+        "value": {
+         "fill": "dash",
+         "dash": [
+          8,
+          8
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "type": "timeseries",
+   "title": "Qualité de la liaison radio (RSSI en dBm, SNR en dB)",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-capteurs"
+   },
+   "gridPos": {
+    "h": 7,
+    "w": 24,
+    "x": 0,
+    "y": 28
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "A",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"rssi\")\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    },
+    {
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-capteurs"
+     },
+     "refId": "B",
+     "query": "from(bucket: \"capteurs\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"mesure\" and r._field == \"snr\")\n  |> keep(columns: [\"_time\", \"_value\", \"device_name\"])"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "showPoints": "always",
+      "pointSize": 4
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "A"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "RSSI ${__field.labels.device_name}"
+       },
+       {
+        "id": "unit",
+        "value": "dBm"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "B"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "SNR ${__field.labels.device_name}"
+       },
+       {
+        "id": "unit",
+        "value": "dB"
+       },
+       {
+        "id": "custom.axisPlacement",
+        "value": "right"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  }
+ ],
+ "templating": {
+  "list": []
+ },
+ "annotations": {
+  "list": []
+ }
+}

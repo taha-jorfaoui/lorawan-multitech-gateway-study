@@ -1,0 +1,7 @@
+# Secrets : ne jamais publier
+docker/grafana/grafana.env
+*.env
+secrets.h
+# Mesures et fichiers locaux
+mesures.csv
+__pycache__/
